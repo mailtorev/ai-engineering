@@ -71,5 +71,7 @@ clean_data = clean_data.fillna({'age': '55'})
 print(clean_data.__len__())
 
 
-clean_data = clean_data.replace({'department':{"Engineering": "ENGINEERING","engineering": "ENGINEERING","Engineering ":"ENGINEERING"}})
+clean_data = clean_data.replace(['department'])
 print(clean_data.to_string())
+
+#sort
