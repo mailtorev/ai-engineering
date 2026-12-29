@@ -27,7 +27,7 @@ print(cleaned_data.isna().sum())
 
 
 #update data in same format for columns holding category
-cleaned_data['category'] = cleaned_data['category'].str.lower()
+cleaned_data['category'] = cleaned_data['category'].str.capitalize()
 cleaned_data['category'] = cleaned_data['category'].str.strip()
 print("Updated category column to uppercase and stripped leading/trailing spaces.")
 
@@ -47,3 +47,7 @@ cleaned_data['order_date'] = pd.to_datetime(cleaned_data['order_date'],format='m
 #print(cleaned_data.groupby('payment_method').describe())
 
 print(cleaned_data.to_string())
+print(cleaned_data.__len__())
+
+#write the cleaned data to a new CSV file
+cleaned_data.to_csv('dataset/orders_cleaned.csv', index=True)
