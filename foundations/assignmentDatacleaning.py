@@ -19,11 +19,36 @@ print(data_set.isna().sum())
 print("Filling missing values for discount_pct with zero.")
 cleaned_data = data_set.fillna({'discount_pct':0})
 print(cleaned_data.__len__())
-# remove the rows with no payment method
-print("Removing rows with no payment method.")
-cleaned_data = cleaned_data.dropna(subset=['payment_method'])
+
+cleaned_data['payment_method'] = cleaned_data['payment_method'].fillna('None')
+print("Filled missing values for payment_method with 'None'.")
+
+
+cleaned_data = cleaned_data.drop_duplicates()
+print("Removed duplicate rows.")
 print(cleaned_data.__len__())
 print(cleaned_data.isna().sum())
+
+# I want to remove the outliers from the dataset
+cleaned_data = cleaned_data[(cleaned_data['discount_pct'] >= 0) & (cleaned_data['discount_pct'] <= 100)]
+print("Removed outliers from discount_pct column.")
+print(cleaned_data.__len__())
+print(cleaned_data.isna().sum())
+
+# Want to remove the outliers in quantity column
+cleaned_data.loc[cleaned_data['quantity'] < 1, 'quantity'] = 1
+print("Updated outliers in quantity column with minimum value of 1.")
+print(cleaned_data.__len__())
+print(cleaned_data.isna().sum())
+
+#some amount has $ sign, remove it ['total']
+cleaned_data['total'] = cleaned_data['total'].str.replace('$', '', regex=False)
+print("Removed $ sign from total column.")
+cleaned_data['total'] = cleaned_data['total'].astype(float)
+print("Converted total column to float.")
+print(cleaned_data['total'].head())
+print(cleaned_data['total'].dtype)
+
 
 
 #update data in same format for columns holding category
@@ -43,7 +68,7 @@ print(cleaned_data.groupby('status').size())
 #date is in format 2025-09-29 for most entries
 cleaned_data['order_date'] = pd.to_datetime(cleaned_data['order_date'],format='mixed')
 
-#print(cleaned_data.groupby('payment_method').count())
+print(cleaned_data.groupby('payment_method').count())
 #print(cleaned_data.groupby('payment_method').describe())
 
 print(cleaned_data.to_string())
